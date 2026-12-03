@@ -14,8 +14,11 @@ def main() -> int:
     out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output")
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / "entry.txt"
-    out_path.write_text(ENTRY, encoding="utf-8")
-    print(f"Wrote {out_path} ({len(ENTRY)} chars)")
+    text = ENTRY.strip()
+    if not text:
+        raise SystemExit("entry is empty")
+    out_path.write_text(text, encoding="utf-8")
+    print(f"Wrote {out_path} ({len(text)} chars)")
     return 0
 
 
